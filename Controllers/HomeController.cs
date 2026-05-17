@@ -7,7 +7,6 @@ namespace MvcTodoApp.Controllers
 { 
     public class HomeController : Controller 
     { 
-        // قائمة محاكاة لقاعدة البيانات (في الذاكرة)
         private static List<TaskItem> tasks = new List<TaskItem> 
         { 
             new TaskItem { Id = 1, Title = "تدرب على MVC Design Pattern", IsComplete = false }, 
@@ -51,7 +50,6 @@ namespace MvcTodoApp.Controllers
         } 
  
         /// <summary>
-        /// تعديل عنوان مهمة موجودة.
         /// </summary> 
         /// <param name="id">معرف المهمة</param> 
         /// <param name="newTitle">العنوان الجديد</param> 
@@ -59,7 +57,7 @@ namespace MvcTodoApp.Controllers
         public IActionResult EditTask(int id, string newTitle) 
         { 
             // TODO: ابحث عن المهمة باستخدام id 
-            var task = tasks.FirstOrDefault(t => t.Id == id);
+            var task = tasks.FirstOrDefault(t => t.Id == id);x1
 
             // TODO: تأكد من أن المهمة موجودة وأن newTitle غير فارغ 
             if (task != null && !string.IsNullOrEmpty(newTitle))
@@ -68,7 +66,7 @@ namespace MvcTodoApp.Controllers
                 task.Title = newTitle;
             }
 
-            return RedirectToAction("Index"); // ✅ داخل الدالة الآن
+            return RedirectToAction("Index"); 
         } 
     } 
 }
